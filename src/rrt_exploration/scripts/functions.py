@@ -100,9 +100,9 @@ def index_of_point(mapData, Xp):
 
 def point_of_index(mapData, i):
     y = mapData.info.origin.position.y + \
-        (i/mapData.info.width)*mapData.info.resolution
+        (i//mapData.info.width)*mapData.info.resolution
     x = mapData.info.origin.position.x + \
-        (i-(i/mapData.info.width)*(mapData.info.width))*mapData.info.resolution
+        (i-(i//mapData.info.width)*(mapData.info.width))*mapData.info.resolution
     return array([x, y])
 # ________________________________________________________________________________
 
@@ -145,7 +145,7 @@ def discount(mapData, assigned_pt, centroids, infoGain, r):
 
 def pathCost(path):
     if (len(path) > 0):
-        i = len(path)/2
+        i = len(path)//2
         p1 = array([path[i-1].pose.position.x, path[i-1].pose.position.y])
         p2 = array([path[i].pose.position.x, path[i].pose.position.y])
         return norm(p1-p2)*(len(path)-1)

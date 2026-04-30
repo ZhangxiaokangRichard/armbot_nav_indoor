@@ -1,0 +1,18 @@
+# VS Code
+.vscode/
+
+# ROS build and devel spaces
+build/
+devel/
+
+# Python
+*.pyc
+__pycache__/
+
+# Editor / OS
+.DS_Store
+*.swp
+/.idea/
+
+# Catkin tools internal
+src/.catkin_tools/
